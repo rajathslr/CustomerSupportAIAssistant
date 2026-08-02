@@ -1,0 +1,183 @@
+<svg viewBox="0 0 820 1300" width="820" height="1300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flow chart of how a customer request traverses an agentic support assistant">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#A9B0B8"/></marker>
+<marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F6F6B"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7A3B6B"/></marker>
+<style>
+.box{fill:#FFFFFF;stroke:#D3D7DC;stroke-width:1}
+.t{font:600 13px ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1B1D22}
+.s{font:400 11px ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#545C66}
+.n{font:400 10.5px ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#767E88}
+.lb{font:600 10px ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#767E88}
+.k{font:600 11px ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#545C66}
+.ln{stroke:#A9B0B8;fill:none;stroke-width:1.5;marker-end:url(#a)}
+.lt{stroke:#1F6F6B;fill:none;stroke-width:1.5;marker-end:url(#at)}
+.lp{stroke:#7A3B6B;fill:none;stroke-width:1.5;marker-end:url(#ap)}
+</style>
+</defs>
+
+<rect x="0" y="0" width="820" height="1300" fill="#F5F6F7"/>
+
+<!-- legend -->
+<rect x="40" y="14" width="750" height="30" rx="6" fill="#FFFFFF" stroke="#E3E6E9"/>
+<rect x="54" y="24" width="10" height="10" rx="2" fill="#1F6F6B"/>
+<text class="k" x="70" y="33">agent's own reasoning &amp; action loop</text>
+<rect x="284" y="24" width="10" height="10" rx="2" fill="#7A3B6B"/>
+<text class="k" x="300" y="33">a gate — customer or human must approve</text>
+<rect x="574" y="24" width="10" height="10" rx="2" fill="#A9B0B8"/>
+<text class="k" x="590" y="33">deterministic pipeline stage</text>
+
+<!-- 1 ingress -->
+<rect class="box" x="40" y="60" width="420" height="52" rx="8"/>
+<text class="t" x="250" y="82" text-anchor="middle">1 · Ingress</text>
+<text class="s" x="250" y="100" text-anchor="middle">Channel adapter — app · web · email · voice</text>
+<path class="ln" d="M250 112 V130"/>
+
+<!-- 2 identity -->
+<rect class="box" x="40" y="132" width="420" height="62" rx="8"/>
+<text class="t" x="250" y="153" text-anchor="middle">2 · Identity &amp; session</text>
+<text class="s" x="250" y="170" text-anchor="middle">Authenticate → bind session to customer ID; load</text>
+<text class="s" x="250" y="185" text-anchor="middle">entitlements, jurisdiction, data-residency route</text>
+<rect class="box" x="500" y="138" width="290" height="46" rx="8"/>
+<text class="n" x="645" y="158" text-anchor="middle">Unauthenticated → public FAQ only,</text>
+<text class="n" x="645" y="173" text-anchor="middle">zero account data reachable</text>
+<path class="ln" d="M460 161 H496"/>
+<path class="ln" d="M250 194 V212"/>
+
+<!-- 3 input guardrails -->
+<rect class="box" x="40" y="214" width="420" height="62" rx="8"/>
+<text class="t" x="250" y="235" text-anchor="middle">3 · Input guardrails</text>
+<text class="s" x="250" y="252" text-anchor="middle">Prompt-injection scan (merchant text &amp; uploads are</text>
+<text class="s" x="250" y="267" text-anchor="middle">attacker-controlled) · PII detect · abuse &amp; rate limit</text>
+<rect class="box" x="500" y="220" width="290" height="46" rx="8"/>
+<text class="n" x="645" y="240" text-anchor="middle">Detected → sanitize or block, log,</text>
+<text class="n" x="645" y="255" text-anchor="middle">never pass through to the planner</text>
+<path class="ln" d="M460 243 H496"/>
+<path class="ln" d="M250 276 V294"/>
+
+<!-- 4 triage -->
+<rect class="box" x="40" y="296" width="420" height="62" rx="8"/>
+<text class="t" x="250" y="317" text-anchor="middle">4 · Triage</text>
+<text class="s" x="250" y="334" text-anchor="middle">Vulnerability, financial-distress &amp; complaint detection</text>
+<text class="s" x="250" y="349" text-anchor="middle">— a regulatory obligation, not a nice-to-have</text>
+<rect x="500" y="302" width="290" height="46" rx="8" fill="#F4EDF2" stroke="#7A3B6B" stroke-opacity="0.5"/>
+<text class="n" x="645" y="322" text-anchor="middle">Hardship / formal complaint →</text>
+<text class="n" x="645" y="337" text-anchor="middle">straight to a human, bypass the agent</text>
+<path class="lp" d="M460 325 H496"/>
+<path class="ln" d="M250 358 V376"/>
+
+<!-- 5 memory -->
+<rect class="box" x="40" y="378" width="420" height="52" rx="8"/>
+<text class="t" x="250" y="400" text-anchor="middle">5 · Memory load</text>
+<text class="s" x="250" y="418" text-anchor="middle">Session state + consented long-term profile</text>
+<path class="ln" d="M250 430 V448"/>
+
+<!-- 6 orchestrator -->
+<rect x="40" y="450" width="750" height="64" rx="8" fill="#EAF2F1" stroke="#1F6F6B" stroke-width="2"/>
+<text class="t" x="415" y="474" text-anchor="middle">6 · Orchestrator / planner — the agentic loop</text>
+<text class="s" x="415" y="493" text-anchor="middle">Reason over goal + context → choose: answer from knowledge · read data · propose an action</text>
+<path class="lt" d="M157 514 V538"/>
+<path class="lt" d="M409 514 V538"/>
+<path class="lt" d="M667 514 V538"/>
+
+<!-- 7a retrieval -->
+<rect class="box" x="40" y="540" width="235" height="96" rx="8"/>
+<text class="t" x="157" y="562" text-anchor="middle">7a · Retrieval</text>
+<text class="s" x="157" y="581" text-anchor="middle">Jurisdiction + merchant</text>
+<text class="s" x="157" y="596" text-anchor="middle">policy overlays, version-</text>
+<text class="s" x="157" y="611" text-anchor="middle">pinned to purchase date.</text>
+<text class="s" x="157" y="626" text-anchor="middle">Grounding check.</text>
+<path class="ln" d="M157 636 V654"/>
+<rect class="box" x="40" y="656" width="235" height="56" rx="8"/>
+<text class="n" x="157" y="678" text-anchor="middle">No source retrieved →</text>
+<text class="n" x="157" y="693" text-anchor="middle">don't answer. Escalate.</text>
+
+<!-- 7b read -->
+<rect class="box" x="292" y="540" width="235" height="96" rx="8"/>
+<text class="t" x="409" y="562" text-anchor="middle">7b · Read tools</text>
+<text class="s" x="409" y="581" text-anchor="middle">Orders, payments, balance,</text>
+<text class="s" x="409" y="596" text-anchor="middle">disputes, KYC state.</text>
+<text class="s" x="409" y="611" text-anchor="middle">Row-level authz enforced</text>
+<text class="s" x="409" y="626" text-anchor="middle">at the API, not by prompt.</text>
+<path class="ln" d="M409 636 V654"/>
+<rect class="box" x="292" y="656" width="235" height="56" rx="8"/>
+<text class="n" x="409" y="678" text-anchor="middle">Backend down → say so.</text>
+<text class="n" x="409" y="693" text-anchor="middle">Never invent a status.</text>
+
+<!-- 7c write -->
+<rect class="box" x="544" y="540" width="246" height="96" rx="8"/>
+<text class="t" x="667" y="562" text-anchor="middle">7c · Write actions</text>
+<text class="s" x="667" y="581" text-anchor="middle">Refund, extend due date,</text>
+<text class="s" x="667" y="596" text-anchor="middle">amend order, freeze card,</text>
+<text class="s" x="667" y="611" text-anchor="middle">update address, escalate</text>
+<text class="s" x="667" y="626" text-anchor="middle">→ risk tier gate</text>
+<path class="lp" d="M667 636 V654"/>
+<rect x="544" y="656" width="246" height="118" rx="8" fill="#F4EDF2" stroke="#7A3B6B" stroke-opacity="0.55"/>
+<text class="t" x="667" y="677" text-anchor="middle">Risk tier gate</text>
+<text class="s" x="667" y="695" text-anchor="middle">T0 low value → auto-execute</text>
+<text class="s" x="667" y="710" text-anchor="middle">T1 → customer confirms a dry-run</text>
+<text class="s" x="667" y="725" text-anchor="middle">preview of the exact action</text>
+<text class="s" x="667" y="740" text-anchor="middle">T2 → human approval</text>
+<text class="n" x="667" y="758" text-anchor="middle">All: step-up auth · idempotency key</text>
+<text class="n" x="667" y="769" text-anchor="middle">· rollback registered</text>
+
+<!-- loop back -->
+<path class="lt" d="M40 588 H18 V482 H36"/>
+<text class="lb" x="13" y="540" text-anchor="middle" transform="rotate(-90 13 540)">observe result → re-plan</text>
+
+<!-- down to output guardrails -->
+<path class="ln" d="M157 712 V802"/>
+<path class="ln" d="M409 712 V802"/>
+<path class="ln" d="M667 774 V802"/>
+
+<!-- 8 output guardrails -->
+<rect class="box" x="40" y="804" width="750" height="68" rx="8"/>
+<text class="t" x="415" y="827" text-anchor="middle">8 · Output guardrails</text>
+<text class="s" x="415" y="846" text-anchor="middle">PII redaction · grounding check (no un-sourced policy) · no financial or legal advice · no off-policy commitments</text>
+<text class="n" x="415" y="862" text-anchor="middle">Fail → regenerate once, then escalate</text>
+<path class="ln" d="M250 872 V890"/>
+
+<!-- 9 confidence gate -->
+<rect x="40" y="892" width="420" height="56" rx="8" fill="#F4EDF2" stroke="#7A3B6B" stroke-opacity="0.5"/>
+<text class="t" x="250" y="914" text-anchor="middle">9 · Confidence gate</text>
+<text class="s" x="250" y="932" text-anchor="middle">Low confidence · repeated tool failure · user frustration?</text>
+
+<!-- human handoff -->
+<rect x="500" y="882" width="290" height="82" rx="8" fill="#F4EDF2" stroke="#7A3B6B" stroke-opacity="0.55"/>
+<text class="t" x="645" y="903" text-anchor="middle">Human handoff</text>
+<text class="s" x="645" y="921" text-anchor="middle">Transcript + full tool-call log +</text>
+<text class="s" x="645" y="936" text-anchor="middle">the agent's working hypothesis.</text>
+<text class="s" x="645" y="951" text-anchor="middle">Warm transfer · return path back.</text>
+<path class="lp" d="M460 920 H496"/>
+<text class="lb" x="478" y="913" text-anchor="middle">yes</text>
+
+<path class="ln" d="M250 948 V976"/>
+<text class="lb" x="262" y="966">no</text>
+
+<!-- 10 respond -->
+<rect class="box" x="40" y="978" width="420" height="48" rx="8"/>
+<text class="t" x="250" y="1000" text-anchor="middle">10 · Respond to customer</text>
+<text class="s" x="250" y="1017" text-anchor="middle">Channel-appropriate tone and length</text>
+<path class="ln" d="M250 1026 V1052"/>
+<path class="lp" d="M645 964 V1052"/>
+
+<!-- 11 post-turn -->
+<rect class="box" x="40" y="1054" width="750" height="68" rx="8"/>
+<text class="t" x="415" y="1077" text-anchor="middle">11 · Post-turn writes</text>
+<text class="s" x="415" y="1096" text-anchor="middle">Memory write (user-deletable) · immutable audit log pinned to model + prompt + policy version</text>
+<text class="s" x="415" y="1111" text-anchor="middle">· trace emitted · cost metered</text>
+<path class="ln" d="M415 1122 V1140"/>
+
+<!-- 12 metrics -->
+<rect class="box" x="40" y="1142" width="750" height="68" rx="8"/>
+<text class="t" x="415" y="1165" text-anchor="middle">12 · Metrics</text>
+<text class="s" x="415" y="1184" text-anchor="middle">Containment · 7-day repeat-contact rate (the honest one) · action-error rate</text>
+<text class="s" x="415" y="1199" text-anchor="middle">· escalation rate · CSAT · cost per conversation</text>
+<path class="ln" d="M415 1210 V1228"/>
+
+<!-- 13 offline -->
+<rect x="40" y="1230" width="750" height="58" rx="8" fill="#FFFFFF" stroke="#D3D7DC" stroke-dasharray="5 4"/>
+<text class="t" x="415" y="1252" text-anchor="middle">Offline improvement loop</text>
+<text class="s" x="415" y="1270" text-anchor="middle">Golden-set regression on every prompt or model change · shadow → canary → 100% · replay for dispute audit</text>
+<path class="lt" d="M790 1259 H806 V482 H794" stroke-dasharray="5 4"/>
+</svg>
